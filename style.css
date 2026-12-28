@@ -19,9 +19,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 .reference-header { margin-bottom: 16px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
 .reference-brand { min-width: 0; display: flex; align-items: center; gap: 12px; }
-.reference-logo { width: 100px; height: 68px; flex: none; overflow: hidden; display: grid; place-items: center; }
+.reference-logo { display: none; }
 .reference-logo img { width: 100%; height: 100%; object-fit: contain; }
-.reference-brand-copy { display: flex; flex-direction: column; position: relative; align-items: center; text-align: center; }
+.reference-brand-copy { display: flex; flex-direction: column; position: relative; align-items: flex-start; text-align: left; }
 .reference-brand-copy strong { font-size: clamp(24px, 3.5vw, 32px); line-height: 1; letter-spacing: -.04em; margin-bottom: 2px; }
 .reference-brand-copy span { color: #8491A5; font-size: 13px; font-weight: 500; letter-spacing: 0.01em; }
 .reference-cart-button { position: relative; width: 60px; height: 60px; flex: none; display: grid; place-items: center; border: none; border-radius: 16px; background: transparent; color: var(--navy); cursor: pointer; }
