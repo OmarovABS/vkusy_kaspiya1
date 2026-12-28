@@ -161,6 +161,19 @@ const getStoredCart = () => {
   }
 };
 
+const getStoredFavorites = () => {
+  try {
+    const value = JSON.parse(localStorage.getItem('vkusy-kaspiya-favorites') || '[]');
+    return Array.isArray(value) ? value : [];
+  } catch {
+    return [];
+  }
+};
+
+const saveFavorites = () => {
+  localStorage.setItem('vkusy-kaspiya-favorites', JSON.stringify(favorites));
+};
+
 const saveCart = () => {
   localStorage.setItem('vkusy-kaspiya-cart', JSON.stringify(cart));
   updateCartUI();
@@ -183,6 +196,7 @@ const addProduct = (product) => {
       id: `product-${product.id}`,
       productId: product.id,
       name: product.name,
+      image: product.image,
       unitType: product.unitType,
       step: product.step,
       quantity: product.minQty,
@@ -210,6 +224,7 @@ const removeLine = (id) => {
 
 const toggleFavorite = (id) => {
   favorites = favorites.includes(id) ? favorites.filter((item) => item !== id) : [...favorites, id];
+  saveFavorites();
   renderProducts();
 };
 
@@ -390,17 +405,20 @@ const renderCart = () => {
   
   cartLines.innerHTML = cart.map((line) => `
     <div class="cart-line" data-id="${line.id}">
-      <div class="cart-line-top">
-        <h3>${line.name}</h3>
-        <button type="button" data-action="remove">${icons.x}</button>
-      </div>
-      <div class="cart-line-bottom">
-        <div class="qty-control small" data-id="${line.id}" data-step="${line.step}">
-          <button type="button" data-action="decrease">${icons.minus}</button>
-          <span>${quantityText(line.unitType, line.quantity)}</span>
-          <button type="button" data-action="increase">${icons.plus}</button>
+      <img class="cart-line-thumb" src="${line.image || ''}" alt="${line.name}" loading="lazy" />
+      <div class="cart-line-info">
+        <div class="cart-line-top">
+          <h3>${line.name}</h3>
+          <button type="button" data-action="remove">${icons.x}</button>
         </div>
-        <strong>${money(lineTotal(line))}</strong>
+        <div class="cart-line-bottom">
+          <div class="qty-control small" data-id="${line.id}" data-step="${line.step}">
+            <button type="button" data-action="decrease">${icons.minus}</button>
+            <span>${quantityText(line.unitType, line.quantity)}</span>
+            <button type="button" data-action="increase">${icons.plus}</button>
+          </div>
+          <strong>${money(lineTotal(line))}</strong>
+        </div>
       </div>
     </div>
   `).join('');
@@ -467,6 +485,7 @@ const toggleCart = (open) => {
 // Initialize
 const init = () => {
   cart = getStoredCart();
+  favorites = getStoredFavorites();
   
   // Render initial state
   renderCategories();
@@ -510,5 +529,7 @@ const init = () => {
   // Hide profile section initially
   document.querySelector('.reference-profile')?.classList.add('hidden');
 };
+
+window.openCatalog = openCatalog;
 
 document.addEventListener('DOMContentLoaded', init);
