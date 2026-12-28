@@ -16,7 +16,7 @@ const products = [
     id: 'ready-set',
     category: 'sets',
     name: 'Готовый сет',
-    image: 'https://images.pexels.com/photos/5605711/pexels-photo-5605711.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/готовый_сет.png',
     badge: 'Хит',
     inStock: true,
     unitType: 'set',
@@ -30,7 +30,7 @@ const products = [
     id: 'smoked-balyk',
     category: 'smoked',
     name: 'Балык холодного копчения',
-    image: 'https://images.pexels.com/photos/31043029/pexels-photo-31043029.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/балык_холодного_копчения.png',
     badge: 'Пример',
     inStock: true,
     unitType: 'weight',
@@ -44,7 +44,7 @@ const products = [
     id: 'salted-slices',
     category: 'fresh',
     name: 'Нарезка слабосолёная',
-    image: 'https://images.pexels.com/photos/36734954/pexels-photo-36734954.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/нарезка_слабосоленая.png',
     badge: 'Пример',
     inStock: true,
     unitType: 'weight',
@@ -58,7 +58,7 @@ const products = [
     id: 'fresh-fish',
     category: 'fresh',
     name: 'Свежая рыба',
-    image: 'https://images.pexels.com/photos/20121107/pexels-photo-20121107.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/Свежая-рыба-142.jpg',
     badge: 'Пример',
     inStock: false,
     unitType: 'weight',
@@ -72,7 +72,7 @@ const products = [
     id: 'dried-fish',
     category: 'dried',
     name: 'Вяленая рыба',
-    image: 'https://images.pexels.com/photos/30688209/pexels-photo-30688209.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/вяленая_рыба.png',
     badge: 'Пример',
     inStock: true,
     unitType: 'weight',
@@ -86,7 +86,7 @@ const products = [
     id: 'hot-smoked-mackerel',
     category: 'smoked',
     name: 'Скумбрия горячего копчения',
-    image: 'https://images.pexels.com/photos/20121102/pexels-photo-20121102.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/скумбрия_горячего_копчения.png',
     badge: 'Пример',
     inStock: true,
     unitType: 'piece',
@@ -100,7 +100,7 @@ const products = [
     id: 'shrimp-pack',
     category: 'fresh',
     name: 'Креветки в упаковке',
-    image: 'https://images.pexels.com/photos/5604826/pexels-photo-5604826.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/креветки_в_упаковке.png',
     badge: 'Пример',
     inStock: true,
     unitType: 'piece',
@@ -114,7 +114,7 @@ const products = [
     id: 'caviar-jar',
     category: 'sets',
     name: 'Икра в баночке',
-    image: 'https://images.pexels.com/photos/8599604/pexels-photo-8599604.jpeg?auto=compress&cs=tinysrgb&h=650&w=940',
+    image: 'images/икра_в_баночке.png',
     badge: 'Пример',
     inStock: true,
     unitType: 'piece',
@@ -133,12 +133,23 @@ const categories = [
   { id: 'dried', label: 'Вяленое', icon: 'sun' },
   { id: 'fresh', label: 'Свежая рыба', icon: 'waves' },
 ];
+const heroSlides = [
+  { image: 'images/плашка1.png', alt: 'Вяленая рыба', label: 'Вяленая рыба' },
+  { image: 'images/плашка2.png', alt: 'Ассортимент даров Каспия', label: 'Дары Каспия' },
+  { image: 'images/плашка3.png', alt: 'Чёрная икра', label: 'Чёрная икра' },
+  { image: 'images/плашка4.png', alt: 'Рыбные деликатесы', label: 'Рыбные деликатесы' },
+  { image: 'images/плашка5.png', alt: 'Копчёный балык', label: 'Копчёный балык' },
+  { id: 'map', label: 'Мы на карте', address: 'г. Кизляр, ул. Победы, 56/2' },
+];
+let heroSlideIndex = 0;
+let heroCarouselTimer;
 
 // State
 let category = 'all';
 let tab = 'home';
 let cart = [];
 let cartOpen = false;
+const cardQuantities = new Map();
 let name = '';
 let phone = '';
 let address = '';
@@ -163,6 +174,7 @@ const getStoredCart = () => {
 const saveCart = () => {
   localStorage.setItem('vkusy-kaspiya-cart', JSON.stringify(cart));
   updateCartUI();
+  renderProducts();
 };
 
 const getVisibleProducts = () => {
@@ -172,10 +184,10 @@ const getVisibleProducts = () => {
 const getTotal = () => cart.reduce((sum, line) => sum + lineTotal(line), 0);
 const getCount = () => cart.reduce((sum, line) => sum + (line.unitType === 'weight' ? 1 : line.quantity), 0);
 
-const addProduct = (product) => {
+const addProduct = (product, quantity = product.minQty) => {
   const existing = cart.find((line) => line.productId === product.id);
   if (existing) {
-    cart = cart.map((line) => line.id === existing.id ? { ...line, quantity: line.quantity + product.step } : line);
+    cart = cart.map((line) => line.id === existing.id ? { ...line, quantity: line.quantity + quantity } : line);
   } else {
     cart = [...cart, {
       id: `product-${product.id}`,
@@ -184,10 +196,11 @@ const addProduct = (product) => {
       image: product.image,
       unitType: product.unitType,
       step: product.step,
-      quantity: product.minQty,
+      quantity,
       price: product.price,
     }];
   }
+  cardQuantities.set(product.id, quantity);
   saveCart();
 };
 
@@ -199,10 +212,13 @@ const changeQuantity = (id, delta) => {
     const next = line.quantity + delta;
     return next < minimum ? [] : [{ ...line, quantity: next }];
   });
+  cart.forEach((line) => cardQuantities.set(line.productId, line.quantity));
   saveCart();
 };
 
 const removeLine = (id) => {
+  const removedLine = cart.find((item) => item.id === id);
+  if (removedLine) cardQuantities.delete(removedLine.productId);
   cart = cart.filter((item) => item.id !== id);
   saveCart();
 };
@@ -244,12 +260,65 @@ const icons = {
 };
 
 // Render functions
+const renderHeroCarousel = () => {
+  const container = document.querySelector('.hero-carousel');
+  const track = container?.querySelector('.hero-carousel-track');
+  const dots = document.querySelector('.hero-carousel-dots');
+  if (!container || !track || !dots) return;
+
+  const mapUrl = `https://yandex.ru/maps/?text=${encodeURIComponent(heroSlides.at(-1).address)}`;
+  track.innerHTML = heroSlides.map((slide, index) => `
+    <div class="hero-slide" role="group" aria-roledescription="слайд" aria-label="${index + 1} из ${heroSlides.length}">
+      ${slide.id === 'map' ? `
+        <a class="hero-map-card" href="${mapUrl}" target="_blank" rel="noopener noreferrer" aria-label="Открыть адрес магазина в Яндекс Картах">
+          <div class="hero-map-art" aria-hidden="true"><span class="hero-map-road road-one"></span><span class="hero-map-road road-two"></span><span class="hero-map-block block-one"></span><span class="hero-map-block block-two"></span><span class="hero-map-pin">${icons['map-pin']}</span></div>
+          <span class="hero-map-copy"><small>ВКУСЫ КАСПИЯ · КИЗЛЯР</small><strong>Мы на карте</strong><span>${slide.address}</span><b>Открыть в Яндекс Картах <span aria-hidden="true">↗</span></b></span>
+        </a>
+      ` : `
+        <img src="${slide.image}" alt="${slide.alt}" decoding="async" ${index > 0 ? 'loading="lazy"' : 'fetchpriority="high"'} />
+        <div class="hero-slide-shade"></div>
+        <span class="hero-slide-caption">${slide.label}</span>
+      `}
+    </div>
+  `).join('');
+  dots.innerHTML = heroSlides.map((slide, index) => `<button type="button" role="tab" aria-label="Слайд ${index + 1}: ${slide.label}" aria-selected="${index === heroSlideIndex}" class="${index === heroSlideIndex ? 'active' : ''}" data-hero-slide="${index}"></button>`).join('');
+
+  const updateSlide = (index) => {
+    heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
+    track.style.transform = `translateX(-${heroSlideIndex * 100}%)`;
+    dots.querySelectorAll('button').forEach((dot, dotIndex) => {
+      const active = dotIndex === heroSlideIndex;
+      dot.classList.toggle('active', active);
+      dot.setAttribute('aria-selected', String(active));
+    });
+  };
+
+  dots.querySelectorAll('button').forEach((dot) => dot.addEventListener('click', () => updateSlide(Number(dot.dataset.heroSlide))));
+  container.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') updateSlide(heroSlideIndex - 1);
+    if (event.key === 'ArrowRight') updateSlide(heroSlideIndex + 1);
+  });
+  container.tabIndex = 0;
+
+  let touchStartX = 0;
+  container.addEventListener('touchstart', (event) => { touchStartX = event.changedTouches[0].clientX; }, { passive: true });
+  container.addEventListener('touchend', (event) => {
+    const delta = event.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(delta) > 45) updateSlide(heroSlideIndex + (delta < 0 ? 1 : -1));
+  }, { passive: true });
+
+  clearInterval(heroCarouselTimer);
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroCarouselTimer = setInterval(() => updateSlide(heroSlideIndex + 1), 3000);
+  }
+};
+
 const renderCategories = () => {
   const container = document.querySelector('.reference-categories');
   if (!container) return;
   container.innerHTML = categories.map((item) => `
     <div class="cat-item">
-      <button type="button" data-category="${item.id}" class="${category === item.id ? 'selected' : ''}">
+      <button type="button" data-category="${item.id}" class="${category === item.id ? 'selected' : ''}" aria-label="Категория: ${item.label}">
         ${icons[item.icon]}
       </button>
       <span class="cat-label">${item.label}</span>
@@ -265,6 +334,7 @@ const renderCategories = () => {
       updateHeading();
     });
   });
+
 };
 
 const renderProducts = () => {
@@ -284,30 +354,29 @@ const renderProducts = () => {
   
   container.innerHTML = visible.map((product) => {
     const line = cart.find((item) => item.productId === product.id);
-    const qty = line?.quantity ?? 0;
+    const qty = line?.quantity ?? cardQuantities.get(product.id) ?? product.minQty;
     const badge = product.id === 'ready-set' || product.id === 'smoked-balyk' ? 'Хит' : product.id === 'fresh-fish' ? 'Свежая' : '';
     const badgeIcon = badge === 'Свежая' ? icons.waves : icons.snowflake;
     
     return `
       <article class="reference-product" data-id="${product.id}">
         <div class="reference-photo">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
           ${badge ? `<span class="product-badge ${badge === 'Свежая' ? 'fresh' : ''}">${badgeIcon} ${badge}</span>` : ''}
         </div>
         <div class="reference-product-body">
           <h2>${product.name}</h2>
           <p class="reference-price">${money(product.price)} <span>/ ${product.unitType === 'weight' ? 'кг' : product.unitLabel}</span></p>
-          ${qty > 0 && line ? `
-            <div class="reference-quantity" data-id="${line.id}">
-              <button type="button" data-action="decrease" data-step="${product.step}">${icons.minus}</button>
+          <div class="reference-card-actions">
+            <div class="reference-quantity card-quantity" data-product-id="${product.id}" data-line-id="${line?.id ?? ''}" data-step="${product.step}" data-min="${product.minQty}">
+              <button type="button" data-action="decrease" aria-label="Уменьшить количество ${product.name}" ${!line && qty <= product.minQty ? 'disabled' : ''}>${icons.minus}</button>
               <span>${quantityText(product.unitType, qty)}</span>
-              <button type="button" data-action="increase" data-step="${product.step}">${icons.plus}</button>
+              <button type="button" data-action="increase" aria-label="Увеличить количество ${product.name}" ${!product.inStock ? 'disabled' : ''}>${icons.plus}</button>
             </div>
-          ` : `
-            <button type="button" class="reference-add" ${!product.inStock ? 'disabled' : ''} data-id="${product.id}">
-              ${icons.plus} ${product.inStock ? 'Добавить' : 'Нет в наличии'}
+            <button type="button" class="reference-add ${line ? 'in-cart' : ''}" ${!product.inStock || line ? 'disabled' : ''} data-id="${product.id}">
+              ${line ? '✓ В корзине' : product.inStock ? `${icons.plus} В корзину` : 'Нет в наличии'}
             </button>
-          `}
+          </div>
         </div>
       </article>
     `;
@@ -317,14 +386,32 @@ const renderProducts = () => {
   container.querySelectorAll('.reference-add').forEach((btn) => {
     btn.addEventListener('click', () => {
       const product = products.find((p) => p.id === btn.dataset.id);
-      if (product) addProduct(product);
+      const quantity = cardQuantities.get(product?.id) ?? product?.minQty;
+      if (product && quantity) addProduct(product, quantity);
     });
   });
   
-  container.querySelectorAll('.reference-quantity').forEach((qtyDiv) => {
-    const lineId = qtyDiv.dataset.id;
-    qtyDiv.querySelector('[data-action="decrease"]').addEventListener('click', () => changeQuantity(lineId, -parseInt(qtyDiv.dataset.step)));
-    qtyDiv.querySelector('[data-action="increase"]').addEventListener('click', () => changeQuantity(lineId, parseInt(qtyDiv.dataset.step)));
+  container.querySelectorAll('.card-quantity').forEach((qtyDiv) => {
+    const productId = qtyDiv.dataset.productId;
+    const lineId = qtyDiv.dataset.lineId;
+    const step = Number(qtyDiv.dataset.step);
+    const minimum = Number(qtyDiv.dataset.min);
+    qtyDiv.querySelector('[data-action="decrease"]').addEventListener('click', () => {
+      if (lineId) {
+        changeQuantity(lineId, -step);
+      } else {
+        cardQuantities.set(productId, Math.max(minimum, (cardQuantities.get(productId) ?? minimum) - step));
+        renderProducts();
+      }
+    });
+    qtyDiv.querySelector('[data-action="increase"]').addEventListener('click', () => {
+      if (lineId) {
+        changeQuantity(lineId, step);
+      } else {
+        cardQuantities.set(productId, (cardQuantities.get(productId) ?? minimum) + step);
+        renderProducts();
+      }
+    });
   });
 };
 
@@ -378,7 +465,7 @@ const renderCart = () => {
   
   cartLines.innerHTML = cart.map((line) => `
     <div class="cart-line" data-id="${line.id}">
-      <img class="cart-line-thumb" src="${line.image || ''}" alt="${line.name}" loading="lazy" />
+      <img class="cart-line-thumb" src="${line.image || ''}" alt="${line.name}" loading="lazy" decoding="async" />
       <div class="cart-line-info">
         <div class="cart-line-top">
           <h3>${line.name}</h3>
@@ -431,6 +518,7 @@ const toggleCart = (open) => {
 const init = () => {
   cart = getStoredCart();
   // Render initial state
+  renderHeroCarousel();
   renderCategories();
   renderProducts();
   updateHeading();

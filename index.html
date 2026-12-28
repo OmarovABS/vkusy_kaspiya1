@@ -31,13 +31,10 @@
         </div>
       </header>
 
-      <section class="fish-hero" aria-label="Каспийский рассвет">
-        <img src="images/kaspijsky-rassvet.png" alt="Каспийский рассвет — Вкусы Каспия" />
-        <div class="hero-shade"></div>
-        <div class="hero-content">
-          <button type="button" class="hero-cta" onclick="openCatalog()">Смотреть каталог</button>
-        </div>
+      <section class="fish-hero hero-carousel" aria-label="Фотографии товаров и адрес магазина">
+        <div class="hero-carousel-track"></div>
       </section>
+      <div class="hero-carousel-dots" role="tablist" aria-label="Выбрать слайд"></div>
 
       <nav class="reference-categories" aria-label="Категории товаров"></nav>
 
@@ -45,6 +42,34 @@
         <div class="reference-heading"><h1></h1><span></span></div>
         <div class="reference-grid"></div>
       </main>
+
+      <section class="store-map-section" aria-labelledby="storeMapTitle">
+        <div class="store-map-heading">
+          <div>
+            <span class="store-map-eyebrow">ВКУСЫ КАСПИЯ · КИЗЛЯР</span>
+            <h2 id="storeMapTitle">Мы на карте</h2>
+            <p>г. Кизляр, ул. Победы, 56/2</p>
+          </div>
+          <a class="store-map-open" href="https://yandex.ru/maps/?text=%D0%B3.%20%D0%9A%D0%B8%D0%B7%D0%BB%D1%8F%D1%80%2C%20%D1%83%D0%BB.%20%D0%9F%D0%BE%D0%B1%D0%B5%D0%B4%D1%8B%2C%2056%2F2" target="_blank" rel="noopener noreferrer">
+            Открыть карты <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <div class="store-map-layout">
+          <div class="store-map-frame">
+            <iframe
+              src="https://yandex.ru/map-widget/v1/?ll=46.733721%2C43.839369&z=16&pt=46.733721%2C43.839369%2Cpm2rdm"
+              title="Вкусы Каспия на Яндекс Картах — Кизляр, улица Победы, 56/2"
+              loading="lazy"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <a class="storefront-photo" href="https://yandex.com/maps/11009/kizlyar/house/ulitsa_pobedy_56_2/YE8YcQRjTkcGQFppfXRyeH9lbQ==/panorama/?ll=46.733720%2C43.839370&panorama%5Bdirection%5D=179.1%2C10&panorama%5Bfull%5D=true&panorama%5Bpoint%5D=46.733714%2C43.839495&panorama%5Bspan%5D=39.345266%2C60&tab=panorama&z=17" target="_blank" rel="noopener noreferrer" aria-label="Открыть панораму здания Вкусы Каспия в Яндекс Картах">
+            <img src="images/здание.png" alt="Здание магазина Вкусы Каспия в Кизляре, на улице Победы, 56/2" loading="lazy" decoding="async" />
+            <span class="storefront-photo-caption"><strong>Наше здание</strong><small>Открыть в Яндекс Картах <span aria-hidden="true">↗</span></small></span>
+          </a>
+        </div>
+      </section>
 
       <div class="cart-bar hidden">
         <button type="button" class="cart-bar-main" id="cartBarOpen">
