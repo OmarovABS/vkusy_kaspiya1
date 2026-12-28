@@ -9,8 +9,9 @@ vkusy-kaspiya/
 ├── index.html          # Главный HTML файл
 ├── style.css           # Стили
 ├── script.js           # JavaScript логика
-├── logo.png            # Логотип магазина
-├── kaspijsky-rassvet.png  # Фоновое изображение
+├── images/             # Папка с изображениями
+│   ├── logo.png        # Логотип магазина
+│   └── kaspijsky-rassvet.png  # Фоновое изображение
 └── README.md           # Документация
 ```
 
