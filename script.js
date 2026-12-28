@@ -139,7 +139,6 @@ let category = 'all';
 let tab = 'home';
 let cart = [];
 let cartOpen = false;
-let favorites = [];
 let name = '';
 let phone = '';
 let address = '';
@@ -161,27 +160,13 @@ const getStoredCart = () => {
   }
 };
 
-const getStoredFavorites = () => {
-  try {
-    const value = JSON.parse(localStorage.getItem('vkusy-kaspiya-favorites') || '[]');
-    return Array.isArray(value) ? value : [];
-  } catch {
-    return [];
-  }
-};
-
-const saveFavorites = () => {
-  localStorage.setItem('vkusy-kaspiya-favorites', JSON.stringify(favorites));
-};
-
 const saveCart = () => {
   localStorage.setItem('vkusy-kaspiya-cart', JSON.stringify(cart));
   updateCartUI();
 };
 
 const getVisibleProducts = () => {
-  const byCategory = category === 'all' ? products : products.filter((item) => item.category === category);
-  return tab === 'favorites' ? byCategory.filter((item) => favorites.includes(item.id)) : byCategory;
+  return category === 'all' ? products : products.filter((item) => item.category === category);
 };
 
 const getTotal = () => cart.reduce((sum, line) => sum + lineTotal(line), 0);
@@ -222,12 +207,6 @@ const removeLine = (id) => {
   saveCart();
 };
 
-const toggleFavorite = (id) => {
-  favorites = favorites.includes(id) ? favorites.filter((item) => item !== id) : [...favorites, id];
-  saveFavorites();
-  renderProducts();
-};
-
 const submitOrder = (event) => {
   event.preventDefault();
   if (!name.trim() || !phone.trim() || !cart.length) return;
@@ -254,8 +233,6 @@ const icons = {
   'waves': `<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>`,
   'home': `<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
   'layout-grid': `<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>`,
-  'heart': `<svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>`,
-  'user-round': `<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="10"/></svg>`,
   'shopping-cart': `<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.58a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>`,
   'plus': `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg>`,
   'minus': `<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/></svg>`,
@@ -281,7 +258,7 @@ const renderCategories = () => {
   container.querySelectorAll('button').forEach((btn) => {
     btn.addEventListener('click', () => {
       category = btn.dataset.category;
-      tab = tab === 'favorites' ? 'favorites' : 'catalog';
+      tab = 'catalog';
       renderCategories();
       renderProducts();
       updateHeading();
@@ -297,7 +274,6 @@ const renderProducts = () => {
   if (visible.length === 0) {
     container.innerHTML = `
       <div class="reference-empty">
-        ${icons.heart}
         <p>Пока ничего не добавлено</p>
         <button type="button" onclick="openCatalog()">Открыть каталог</button>
       </div>
@@ -308,7 +284,6 @@ const renderProducts = () => {
   container.innerHTML = visible.map((product) => {
     const line = cart.find((item) => item.productId === product.id);
     const qty = line?.quantity ?? 0;
-    const liked = favorites.includes(product.id);
     const badge = product.id === 'ready-set' || product.id === 'smoked-balyk' ? 'Хит' : product.id === 'fresh-fish' ? 'Свежая' : '';
     const badgeIcon = badge === 'Свежая' ? icons.waves : icons.snowflake;
     
@@ -317,9 +292,6 @@ const renderProducts = () => {
         <div class="reference-photo">
           <img src="${product.image}" alt="${product.name}" loading="lazy">
           ${badge ? `<span class="product-badge ${badge === 'Свежая' ? 'fresh' : ''}">${badgeIcon} ${badge}</span>` : ''}
-          <button type="button" class="favorite-button ${liked ? 'liked' : ''}" data-id="${product.id}">
-            ${liked ? `<svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>` : icons.heart}
-          </button>
         </div>
         <div class="reference-product-body">
           <h2>${product.name}</h2>
@@ -341,10 +313,6 @@ const renderProducts = () => {
   }).join('');
   
   // Add event listeners
-  container.querySelectorAll('.favorite-button').forEach((btn) => {
-    btn.addEventListener('click', () => toggleFavorite(btn.dataset.id));
-  });
-  
   container.querySelectorAll('.reference-add').forEach((btn) => {
     btn.addEventListener('click', () => {
       const product = products.find((p) => p.id === btn.dataset.id);
@@ -365,11 +333,7 @@ const updateHeading = () => {
   if (!heading) return;
   
   const visible = getVisibleProducts();
-  if (tab === 'favorites') {
-    heading.textContent = 'Избранное';
-  } else if (tab === 'profile') {
-    heading.textContent = 'Профиль';
-  } else if (category === 'all') {
+  if (category === 'all') {
     heading.textContent = 'Все товары';
   } else {
     heading.textContent = categories.find((item) => item.id === category)?.label ?? 'Все товары';
@@ -379,11 +343,14 @@ const updateHeading = () => {
 };
 
 const updateCartUI = () => {
-  const cartBtn = document.querySelector('.reference-cart-button span');
+  const cartBtn = document.querySelector('.reference-cart-button');
+  const cartBtnSpan = cartBtn?.querySelector('span');
   const count = getCount();
   if (cartBtn) {
-    cartBtn.textContent = count;
-    cartBtn.style.display = count > 0 ? 'grid' : 'none';
+    cartBtn.classList.toggle('hidden', cart.length === 0);
+  }
+  if (cartBtnSpan) {
+    cartBtnSpan.textContent = count;
   }
   document.body.classList.toggle('has-cart', cart.length > 0);
   const cartBar = document.querySelector('.cart-bar');
@@ -452,43 +419,13 @@ const renderCart = () => {
   });
 };
 
-const updateBottomNav = () => {
-  const buttons = document.querySelectorAll('.reference-bottom-nav button');
-  buttons.forEach((btn) => {
-    btn.classList.remove('active');
-    const btnTab = btn.querySelector('span')?.textContent.toLowerCase();
-    if (btnTab === 'главная' && tab === 'home') btn.classList.add('active');
-    if (btnTab === 'каталог' && tab === 'catalog') btn.classList.add('active');
-    if (btnTab === 'избранное' && tab === 'favorites') btn.classList.add('active');
-    if (btnTab === 'профиль' && tab === 'profile') btn.classList.add('active');
-  });
-  document.getElementById('favoritesButton')?.classList.toggle('active', tab === 'favorites');
-  document.getElementById('profileButton')?.classList.toggle('active', tab === 'profile');
-};
-
 const openCatalog = () => {
   tab = 'catalog';
   category = 'all';
   renderCategories();
   renderProducts();
   updateHeading();
-  updateBottomNav();
   setTimeout(() => document.getElementById('catalog')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
-};
-
-const setTab = (newTab) => {
-  tab = newTab;
-  if (newTab === 'home') category = 'all';
-  renderCategories();
-  renderProducts();
-  updateHeading();
-  updateBottomNav();
-  
-  // Toggle sections
-  document.querySelector('.fish-hero')?.classList.toggle('hidden', tab !== 'home');
-  document.querySelector('.reference-categories')?.classList.toggle('hidden', tab === 'profile');
-  document.querySelector('.reference-main')?.classList.toggle('hidden', tab === 'profile');
-  document.querySelector('.reference-profile')?.classList.toggle('hidden', tab !== 'profile');
 };
 
 const toggleCart = (open) => {
@@ -500,32 +437,19 @@ const toggleCart = (open) => {
 // Initialize
 const init = () => {
   cart = getStoredCart();
-  favorites = getStoredFavorites();
-  
   // Render initial state
   renderCategories();
   renderProducts();
   updateHeading();
   updateCartUI();
-  updateBottomNav();
-  
   // Event listeners
-  document.querySelector('.reference-cart-button')?.addEventListener('click', () => toggleCart(true));
+  document.getElementById('headerCartButton')?.addEventListener('click', () => toggleCart(true));
   document.getElementById('cartBarOpen')?.addEventListener('click', () => toggleCart(true));
   document.getElementById('cartBarCheckout')?.addEventListener('click', () => toggleCart(true));
-  document.getElementById('favoritesButton')?.addEventListener('click', () => setTab(tab === 'favorites' ? 'catalog' : 'favorites'));
-  document.getElementById('profileButton')?.addEventListener('click', () => setTab(tab === 'profile' ? 'catalog' : 'profile'));
   document.querySelector('.cart-overlay')?.addEventListener('mousedown', (e) => {
     if (e.target === e.currentTarget) toggleCart(false);
   });
   document.querySelector('.cart-head button')?.addEventListener('click', () => toggleCart(false));
-  
-  document.querySelectorAll('.reference-bottom-nav button').forEach((btn, index) => {
-    btn.addEventListener('click', () => {
-      const tabs = ['home', 'catalog', 'favorites', 'profile'];
-      setTab(tabs[index]);
-    });
-  });
   
   // Form listeners
   document.querySelector('.order-form')?.addEventListener('submit', submitOrder);
@@ -545,8 +469,6 @@ const init = () => {
   document.querySelector('.order-form input:nth-child(4)')?.addEventListener('input', (e) => address = e.target.value);
   document.querySelector('.order-form textarea')?.addEventListener('input', (e) => comment = e.target.value);
   
-  // Hide profile section initially
-  document.querySelector('.reference-profile')?.classList.add('hidden');
 };
 
 window.openCatalog = openCatalog;

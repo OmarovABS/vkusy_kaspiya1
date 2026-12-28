@@ -30,12 +30,11 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Header */
 .reference-header { margin-bottom: 20px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
-.reference-brand { min-width: 0; display: flex; align-items: center; gap: 12px; }
-.reference-logo { width: 56px; height: 56px; flex: none; display: grid; place-items: center; }
+.reference-brand { min-width: 0; display: flex; align-items: center; gap: 22px; }
+.reference-logo { width: 108px; height: 108px; flex: none; display: grid; place-items: center; }
 .reference-logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
 .reference-brand-copy { display: flex; flex-direction: column; position: relative; align-items: flex-start; text-align: left; }
 .reference-brand-copy strong { font-size: clamp(22px, 3.2vw, 30px); line-height: 1.05; letter-spacing: -.03em; font-weight: 700; }
-.reference-brand-copy span { color: var(--ink-tertiary); font-size: 12.5px; font-weight: 500; letter-spacing: .01em; }
 .reference-cart-button { position: relative; width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: none; border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease; }
 .reference-cart-button:hover { transform: scale(1.05); box-shadow: var(--card-shadow-hover); }
 .reference-cart-button svg { width: 22px; height: 22px; }
@@ -61,7 +60,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 /* Main / heading */
 .reference-main { max-width: 1180px; margin: 0 auto; scroll-margin-top: 20px; }
 .reference-heading { margin: 0 0 24px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.reference-heading h1, .reference-profile > h1 { margin: 0; color: var(--ink); font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
+.reference-heading h1 { margin: 0; color: var(--ink); font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
 .reference-heading > span { display: flex; align-items: center; gap: 5px; flex: none; color: var(--ink-tertiary); font-size: 14px; font-weight: 600; }
 .chevron-right { font-size: 25px; line-height: 12px; }
 
@@ -78,9 +77,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .reference-photo > img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .45s cubic-bezier(.22,.61,.36,1); }
 .reference-product:hover { box-shadow: var(--card-shadow-hover); transform: translateY(-3px); }
 .reference-product:hover .reference-photo > img { transform: scale(1.06); }
-.favorite-button { position: absolute; top: 12px; right: 12px; width: 38px; height: 38px; display: grid; place-items: center; border: none; border-radius: 50%; background: rgba(255,255,255,.85); color: var(--ink); cursor: pointer; backdrop-filter: blur(10px); box-shadow: 0 2px 8px rgba(0,0,0,.12); transition: transform .2s ease, color .2s ease; }
-.favorite-button:hover { transform: scale(1.1); }
-.favorite-button.liked { color: #ff3b30; }
 .product-badge { position: absolute; top: 12px; left: 12px; min-height: 30px; display: inline-flex; align-items: center; gap: 5px; border-radius: 999px; background: rgba(29,29,31,.82); backdrop-filter: blur(8px); color: #fff; padding: 0 12px; font-size: 11.5px; font-weight: 700; letter-spacing: .02em; }
 .product-badge.fresh { background: var(--apple-blue); }
 .reference-product-body { min-height: 132px; padding: 14px 16px 16px; display: flex; flex-direction: column; }
@@ -98,27 +94,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .reference-empty { min-height: 220px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: var(--ink-tertiary); }
 .reference-empty p { margin: 0; }
 .reference-empty button { border: none; border-radius: 980px; background: var(--apple-blue); color: #fff; padding: 12px 22px; font-weight: 700; cursor: pointer; }
-
-/* Profile */
-.reference-profile { max-width: 1180px; min-height: 56vh; margin: 0 auto; padding-top: 24px; }
-.profile-card { margin-top: 22px; border-radius: 24px; background: var(--surface); padding: 26px; box-shadow: var(--card-shadow); }
-.profile-card h2 { margin: 0 0 16px; font-size: 22px; font-weight: 800; letter-spacing: -.02em; }
-.profile-card p { display: flex; align-items: center; gap: 10px; color: var(--ink-secondary); font-size: 15px; font-weight: 500; margin: 12px 0; }
-.profile-card a { color: var(--apple-blue); font-weight: 700; text-decoration: none; }
-.profile-card a:hover { text-decoration: underline; }
-.profile-actions { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-.profile-actions a { display: inline-flex; align-items: center; gap: 8px; border-radius: 980px; padding: 12px 20px; font-size: 14px; font-weight: 700; text-decoration: none; transition: transform .15s ease, box-shadow .2s ease; }
-.profile-actions a.primary { background: var(--apple-blue); color: #fff; }
-.profile-actions a.primary:hover { background: var(--apple-blue-hover); transform: scale(1.02); }
-.profile-actions a.secondary { background: #f5f5f7; color: var(--ink); }
-.profile-actions a.secondary:hover { box-shadow: var(--card-shadow); }
-
-/* Header actions */
-.reference-header-actions { display: flex; align-items: center; gap: 8px; }
-.reference-icon-button { width: 44px; height: 44px; flex: none; display: grid; place-items: center; border: none; border-radius: 50%; background: var(--surface); color: var(--ink); cursor: pointer; box-shadow: var(--card-shadow); transition: transform .2s ease, box-shadow .2s ease, color .2s ease; }
-.reference-icon-button:hover { transform: scale(1.05); box-shadow: var(--card-shadow-hover); }
-.reference-icon-button.active { color: var(--apple-blue); }
-.reference-icon-button svg { width: 22px; height: 22px; }
 
 /* Bottom cart bar */
 .cart-bar { position: fixed; z-index: 40; left: 50%; transform: translateX(-50%); bottom: calc(16px + env(safe-area-inset-bottom)); width: min(560px, calc(100% - 32px)); height: 64px; display: flex; align-items: center; gap: 10px; border-radius: 24px; background: rgba(255,255,255,.78); box-shadow: 0 12px 40px rgba(0,0,0,.16); backdrop-filter: blur(24px) saturate(180%); -webkit-backdrop-filter: blur(24px) saturate(180%); padding: 8px 8px 8px 20px; animation: cart-bar-in .4s cubic-bezier(.22,.61,.36,1); }
@@ -174,7 +149,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (min-width: 900px) {
   .reference-menu { padding-right: 40px; padding-left: 40px; }
   .reference-header { min-height: 120px; }
-  .reference-brand-copy span { position: static; }
   .reference-categories { gap: 18px; }
   .reference-categories button { width: 88px; height: 88px; border-radius: 26px; }
   .reference-categories button svg { width: 32px; height: 32px; }
@@ -186,10 +160,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .reference-menu { min-height: 100dvh; padding: 12px 16px 48px; }
   body.has-cart .reference-menu { padding-bottom: 110px; }
   .reference-header { min-height: auto; margin-bottom: 16px; padding: 0; }
-  .reference-brand { gap: 10px; }
-  .reference-logo { width: 50px; height: 50px; }
+  .reference-brand { gap: 14px; }
+  .reference-logo { width: 68px; height: 68px; }
   .reference-brand-copy strong { font-size: 23px; }
-  .reference-brand-copy span { font-size: 11.5px; }
   .reference-cart-button { width: 44px; height: 44px; }
   .reference-cart-button svg { width: 22px; height: 22px; }
   .fish-hero { height: 210px; margin-bottom: 24px; border-radius: 22px; }
@@ -205,8 +178,6 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .reference-heading > span { font-size: 12px; }
   .reference-grid { gap: 12px; }
   .reference-product { border-radius: 20px; }
-  .favorite-button { top: 8px; right: 8px; width: 34px; height: 34px; }
-  .favorite-button svg { width: 18px; height: 18px; }
   .product-badge { top: 8px; left: 8px; min-height: 26px; font-size: 10px; padding: 0 9px; }
   .reference-product-body { min-height: 118px; padding: 10px 12px 12px; }
   .reference-product-body h2 { min-height: 34px; margin-bottom: 6px; font-size: 13px; }
@@ -226,10 +197,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 @media (max-width: 380px) {
   .reference-menu { padding: 10px 12px 40px; }
-  .reference-brand { gap: 8px; }
-  .reference-logo { width: 46px; height: 46px; }
+  .reference-brand { gap: 12px; }
+  .reference-logo { width: 60px; height: 60px; }
   .reference-brand-copy strong { font-size: 21px; }
-  .reference-brand-copy span { font-size: 11px; }
   .reference-cart-button { width: 42px; height: 42px; }
   .fish-hero { height: 180px; }
   .hero-cta { padding: 10px 18px; font-size: 12.5px; }
