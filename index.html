@@ -18,19 +18,24 @@
           <div class="reference-logo"><img src="images/logo.png" alt="" /></div>
           <div class="reference-brand-copy"><strong>Вкусы<br />Каспия</strong><span>Свежая рыбная продукция</span></div>
         </div>
-        <button type="button" class="reference-cart-button" aria-label="Открыть корзину">
+        <div class="reference-header-actions">
+          <button type="button" class="reference-icon-button" id="favoritesButton" aria-label="Избранное">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          </button>
+          <button type="button" class="reference-icon-button" id="profileButton" aria-label="Профиль">
+            <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="10"/></svg>
+          </button>
+          <button type="button" class="reference-cart-button" aria-label="Открыть корзину">
           <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.58a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg>
           <span></span>
-        </button>
+          </button>
+        </div>
       </header>
 
       <section class="fish-hero" aria-label="Каспийский рассвет">
         <img src="images/kaspijsky-rassvet.png" alt="Каспийский рассвет — Вкусы Каспия" />
         <div class="hero-shade" />
         <div class="hero-content">
-          <span class="hero-kicker">Кизляр · Каспий</span>
-          <h2>Свежий улов каждый день</h2>
-          <p>Рыбные деликатесы, копчёности и икра — с доставкой и самовывозом</p>
           <button type="button" class="hero-cta" onclick="openCatalog()">Смотреть каталог</button>
         </div>
       </section>
@@ -56,24 +61,14 @@
         </div>
       </main>
 
-      <nav class="reference-bottom-nav" aria-label="Основная навигация">
-        <button type="button">
-          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Главная</span>
+
+      <div class="cart-bar hidden">
+        <button type="button" class="cart-bar-main" id="cartBarOpen">
+          <span class="cart-bar-count"></span>
+          <span class="cart-bar-total"></span>
         </button>
-        <button type="button">
-          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-          <span>Каталог</span>
-        </button>
-        <button type="button">
-          <svg xmlns="http://www.w3.org/2000/svg" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
-          <span>Избранное</span>
-        </button>
-        <button type="button">
-          <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20a6 6 0 0 0-12 0"/><circle cx="12" cy="10" r="4"/><circle cx="12" cy="10" r="10"/></svg>
-          <span>Профиль</span>
-        </button>
-      </nav>
+        <button type="button" class="cart-bar-cta" id="cartBarCheckout">Оформить заказ</button>
+      </div>
 
       <div class="cart-overlay hidden">
         <aside class="cart-panel">
