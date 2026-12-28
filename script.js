@@ -1,6 +1,6 @@
 const STORE_CONFIG = {
   name: 'Вкусы Каспия',
-  logoUrl: '/logo.png',
+  logoUrl: 'logo.png',
   city: 'г. Кизляр',
   address: 'ул. Победы, 56/2',
   hours: 'Ежедневно 09:00–23:00',
