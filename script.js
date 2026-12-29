@@ -326,7 +326,8 @@ const renderCategories = () => {
   `).join('');
   
   container.querySelectorAll('button').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       category = btn.dataset.category;
       tab = 'catalog';
       renderCategories();
@@ -384,7 +385,8 @@ const renderProducts = () => {
   
   // Add event listeners
   container.querySelectorAll('.reference-add').forEach((btn) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       const product = products.find((p) => p.id === btn.dataset.id);
       const quantity = cardQuantities.get(product?.id) ?? product?.minQty;
       if (product && quantity) addProduct(product, quantity);
@@ -396,7 +398,8 @@ const renderProducts = () => {
     const lineId = qtyDiv.dataset.lineId;
     const step = Number(qtyDiv.dataset.step);
     const minimum = Number(qtyDiv.dataset.min);
-    qtyDiv.querySelector('[data-action="decrease"]').addEventListener('click', () => {
+    qtyDiv.querySelector('[data-action="decrease"]').addEventListener('click', (e) => {
+      e.preventDefault();
       if (lineId) {
         changeQuantity(lineId, -step);
       } else {
@@ -404,7 +407,8 @@ const renderProducts = () => {
         renderProducts();
       }
     });
-    qtyDiv.querySelector('[data-action="increase"]').addEventListener('click', () => {
+    qtyDiv.querySelector('[data-action="increase"]').addEventListener('click', (e) => {
+      e.preventDefault();
       if (lineId) {
         changeQuantity(lineId, step);
       } else {
@@ -535,7 +539,8 @@ const init = () => {
   document.querySelector('.order-form')?.addEventListener('submit', submitOrder);
   
   document.querySelectorAll('.delivery-options button').forEach((btn, index) => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
       delivery = index === 1;
       document.querySelectorAll('.delivery-options button').forEach((b) => b.classList.remove('selected'));
       btn.classList.add('selected');

@@ -29,7 +29,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 }
 
 /* Header */
-.reference-header { margin-bottom: 20px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+.reference-header { margin-bottom: 20px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; gap: 18px; animation: entrance-down .7s cubic-bezier(.22,.61,.36,1) both; }
 .reference-brand { min-width: 0; display: flex; align-items: center; gap: 22px; }
 .reference-logo { width: 216px; height: 216px; flex: none; display: grid; place-items: center; }
 .reference-logo img { width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
@@ -47,6 +47,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Product photos and map carousel */
 .fish-hero { position: relative; max-width: 1180px; height: clamp(240px, 34vw, 420px); margin: 0 auto 0; overflow: hidden; border-radius: 28px; background: #e8ecf1; box-shadow: var(--card-shadow); isolation: isolate; }
+.hero-carousel { animation: entrance-rise .8s .08s cubic-bezier(.22,.61,.36,1) both; }
 .hero-carousel-track { width: 100%; height: 100%; display: flex; transition: transform .65s cubic-bezier(.22,.61,.36,1); will-change: transform; }
 .hero-slide { position: relative; width: 100%; height: 100%; flex: 0 0 100%; overflow: hidden; background: #e8ecf1; }
 .hero-slide > img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: center; }
@@ -73,7 +74,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-map-copy > b { margin-top: 5px; border-radius: 999px; background: #0077ed; color: #fff; padding: 12px 18px; font-size: 13px; font-weight: 700; box-shadow: 0 4px 12px rgba(0,113,227,.2); }
 
 /* Categories */
-.reference-categories { max-width: 1180px; margin: 0 auto 36px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.reference-categories { max-width: 1180px; margin: 0 auto 36px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; animation: entrance-rise .7s .16s cubic-bezier(.22,.61,.36,1) both; }
 .cat-item { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 0; }
 .cat-label { color: var(--ink-secondary); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 .reference-categories button { width: 76px; height: 76px; display: grid; place-items: center; border: none; border-radius: 24px; background: var(--surface); box-shadow: var(--card-shadow); color: var(--ink); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, color .2s ease; }
@@ -82,14 +83,14 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .reference-categories button.selected { background: var(--ink); color: #fff; box-shadow: 0 8px 20px rgba(0,0,0,.18); }
 
 /* Main / heading */
-.reference-main { max-width: 1180px; margin: 0 auto; scroll-margin-top: 20px; }
+.reference-main { max-width: 1180px; margin: 0 auto; scroll-margin-top: 20px; animation: entrance-rise .7s .22s cubic-bezier(.22,.61,.36,1) both; }
 .reference-heading { margin: 0 0 24px; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
 .reference-heading h1 { margin: 0; color: var(--ink); font-size: clamp(26px, 4vw, 38px); line-height: 1.1; letter-spacing: -.03em; font-weight: 800; }
 .reference-heading > span { display: flex; align-items: center; gap: 5px; flex: none; color: var(--ink-tertiary); font-size: 14px; font-weight: 600; }
 .chevron-right { font-size: 25px; line-height: 12px; }
 
 /* Store location */
-.store-map-section { max-width: 1180px; margin: 54px auto 28px; overflow: hidden; border: 1px solid rgba(0,0,0,.045); border-radius: 28px; background: linear-gradient(145deg, #fff, #f7f9fc); box-shadow: var(--card-shadow); }
+.store-map-section { max-width: 1180px; margin: 54px auto 28px; overflow: hidden; border: 1px solid rgba(0,0,0,.045); border-radius: 28px; background: linear-gradient(145deg, #fff, #f7f9fc); box-shadow: var(--card-shadow); animation: entrance-rise .75s .3s cubic-bezier(.22,.61,.36,1) both; }
 .store-map-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 24px 28px 20px; }
 .store-map-eyebrow { color: var(--ink-tertiary); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
 .store-map-heading h2 { margin: 5px 0 4px; color: var(--ink); font-size: clamp(24px, 3vw, 32px); line-height: 1.1; font-weight: 800; letter-spacing: -.04em; }
@@ -107,8 +108,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .storefront-photo-caption strong { font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
 .storefront-photo-caption small { color: rgba(255,255,255,.82); font-size: 11px; font-weight: 600; }
 
+@keyframes entrance-rise {
+  from { opacity: 0; transform: translateY(22px) scale(.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes entrance-down {
+  from { opacity: 0; transform: translateY(-14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+
 /* Product grid */
-.reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 30px; }
 .reference-product { min-width: 0; overflow: hidden; border-radius: 24px; background: var(--surface); box-shadow: var(--card-shadow); transition: box-shadow .25s ease, transform .25s ease; animation: card-in .5s cubic-bezier(.22,.61,.36,1) both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .reference-product:nth-child(2) { animation-delay: .05s; }
@@ -253,7 +267,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .reference-heading { margin-bottom: 16px; }
   .reference-heading h1 { font-size: 25px; }
   .reference-heading > span { font-size: 12px; }
-  .reference-grid { gap: 12px; }
+  .reference-grid { column-gap: 12px; row-gap: 30px; }
   .store-map-section { margin: 38px 0 16px; border-radius: 22px; }
   .store-map-heading { align-items: flex-start; gap: 12px; padding: 19px 16px 15px; }
   .store-map-heading h2 { font-size: 23px; }
@@ -324,7 +338,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .reference-categories button svg { width: 22px; height: 22px; }
   .cat-label { font-size: 10px; }
   .reference-heading h1 { font-size: 22px; }
-  .reference-grid { gap: 10px; }
+  .reference-grid { column-gap: 10px; row-gap: 30px; }
   .reference-product-body h2 { font-size: 12px; }
   .reference-price { font-size: 15px; }
   .reference-add, .reference-quantity { font-size: 12px; }
