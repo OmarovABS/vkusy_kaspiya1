@@ -318,26 +318,31 @@ const addProduct = (product, quantity = product.minQty) => {
 };
 
 const changeQuantity = (id, delta) => {
+  const removedProductIds = [];
   cart = cart.flatMap((line) => {
     if (line.id !== id) return [line];
     const product = products.find((item) => item.id === line.productId);
     const minimum = line.unitType === 'weight' ? product?.minQty ?? line.step : 1;
     const next = line.quantity + delta;
-    return next < minimum ? [] : [{ ...line, quantity: next }];
+    if (next < minimum) {
+      removedProductIds.push(line.productId);
+      cardQuantities.delete(line.productId);
+      return [];
+    }
+    return [{ ...line, quantity: next }];
   });
   cart.forEach((line) => cardQuantities.set(line.productId, line.quantity));
   saveCart();
   cart.forEach((line) => syncProductCard(line.productId));
+  removedProductIds.forEach((productId) => syncProductCard(productId));
 };
 
 const removeLine = (id) => {
   const removedLine = cart.find((item) => item.id === id);
-  if (removedLine) {
-    cardQuantities.delete(removedLine.productId);
-    syncProductCard(removedLine.productId);
-  }
   cart = cart.filter((item) => item.id !== id);
+  if (removedLine) cardQuantities.delete(removedLine.productId);
   saveCart();
+  if (removedLine) syncProductCard(removedLine.productId);
 };
 
 const submitOrder = (event) => {
@@ -390,6 +395,10 @@ const submitOrder = (event) => {
   }
   
   window.open(`https://wa.me/${STORE_CONFIG.whatsappPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+  cart = [];
+  cardQuantities.clear();
+  saveCart();
+  products.forEach((product) => syncProductCard(product.id));
 };
 
 // Icon SVG strings
