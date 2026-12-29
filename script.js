@@ -361,13 +361,25 @@ const renderProducts = () => {
     return;
   }
   
-  container.innerHTML = visible.map((product) => {
+  let html = '';
+  let lastCategory = null;
+  
+  visible.forEach((product) => {
     const line = cart.find((item) => item.productId === product.id);
     const qty = line?.quantity ?? cardQuantities.get(product.id) ?? product.minQty;
     const badge = product.id === 'ready-set' || product.id === 'smoked-balyk' ? 'Хит' : product.id === 'fresh-fish' ? 'Свежая' : '';
     const badgeIcon = badge === 'Свежая' ? icons.waves : icons.snowflake;
     
-    return `
+    // Add category header if category changed and we're in "all" view
+    if (category === 'all' && product.category !== lastCategory) {
+      const catInfo = categories.find((c) => c.id === product.category);
+      if (catInfo) {
+        html += `<div class="category-header"><h3>${catInfo.label}</h3></div>`;
+      }
+      lastCategory = product.category;
+    }
+    
+    html += `
       <article class="reference-product" data-id="${product.id}">
         <div class="reference-photo">
           <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
@@ -389,7 +401,9 @@ const renderProducts = () => {
         </div>
       </article>
     `;
-  }).join('');
+  });
+  
+  container.innerHTML = html;
   
   // Add event listeners
   container.querySelectorAll('.reference-add').forEach((btn) => {

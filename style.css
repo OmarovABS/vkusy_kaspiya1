@@ -123,6 +123,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 /* Product grid */
 .reference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 18px; row-gap: 30px; }
+.category-header { grid-column: 1 / -1; margin: 32px 0 16px; padding-top: 24px; border-top: 1px solid rgba(0,0,0,.06); }
+.category-header:first-of-type { margin-top: 0; padding-top: 0; border-top: none; }
+.category-header h3 { margin: 0; color: var(--ink-secondary); font-size: clamp(15px, 2vw, 17px); font-weight: 600; letter-spacing: -.01em; text-transform: uppercase; }
 .reference-product { min-width: 0; overflow: hidden; border-radius: 24px; background: var(--surface); box-shadow: var(--card-shadow); transition: box-shadow .25s ease, transform .25s ease; animation: card-in .5s cubic-bezier(.22,.61,.36,1) both; }
 @keyframes card-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 .reference-product:nth-child(2) { animation-delay: .05s; }
