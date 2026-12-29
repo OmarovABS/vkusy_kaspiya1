@@ -251,6 +251,7 @@ const heroSlides = [
   { image: 'images/плашка3.png', alt: 'Чёрная икра', label: 'Чёрная икра' },
   { image: 'images/плашка4.png', alt: 'Рыбные деликатесы', label: 'Рыбные деликатесы' },
   { image: 'images/плашка5.png', alt: 'Копчёный балык', label: 'Копчёный балык' },
+  { image: 'images/kaspijsky-rassvet.png', alt: 'Каспийский рассвет', label: 'Каспийский рассвет' },
   { id: 'map', label: 'Мы на карте', address: 'г. Кизляр, ул. Победы, 56/2' },
 ];
 let heroSlideIndex = 0;
@@ -618,11 +619,7 @@ const renderCart = () => {
           <button type="button" data-action="remove">${icons.x}</button>
         </div>
         <div class="cart-line-bottom">
-          <div class="qty-control small" data-id="${line.id}" data-step="${line.step}">
-            <button type="button" data-action="decrease">${icons.minus}</button>
-            <span>${quantityText(line.unitType, line.quantity)}</span>
-            <button type="button" data-action="increase">${icons.plus}</button>
-          </div>
+          <span class="cart-line-qty">${quantityText(line.unitType, line.quantity)}</span>
           <strong>${money(lineTotal(line))}</strong>
         </div>
       </div>
@@ -636,12 +633,6 @@ const renderCart = () => {
     btn.closest('.cart-line').querySelector('[data-action="remove"]').addEventListener('click', () => {
       removeLine(btn.closest('.cart-line').dataset.id);
     });
-  });
-  
-  cartLines.querySelectorAll('.qty-control.small').forEach((qtyDiv) => {
-    const lineId = qtyDiv.dataset.id;
-    qtyDiv.querySelector('[data-action="decrease"]').addEventListener('click', () => changeQuantity(lineId, -parseInt(qtyDiv.dataset.step)));
-    qtyDiv.querySelector('[data-action="increase"]').addEventListener('click', () => changeQuantity(lineId, parseInt(qtyDiv.dataset.step)));
   });
 };
 
