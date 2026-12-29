@@ -174,7 +174,6 @@ const getStoredCart = () => {
 const saveCart = () => {
   localStorage.setItem('vkusy-kaspiya-cart', JSON.stringify(cart));
   updateCartUI();
-  renderProducts();
 };
 
 const getVisibleProducts = () => {
@@ -398,13 +397,21 @@ const renderProducts = () => {
     const lineId = qtyDiv.dataset.lineId;
     const step = Number(qtyDiv.dataset.step);
     const minimum = Number(qtyDiv.dataset.min);
+    const product = products.find((p) => p.id === productId);
+    
+    const updateCardUI = () => {
+      const currentQty = cardQuantities.get(productId) ?? minimum;
+      qtyDiv.querySelector('span').textContent = quantityText(product.unitType, currentQty);
+      qtyDiv.querySelector('[data-action="decrease"]').disabled = currentQty <= minimum;
+    };
+    
     qtyDiv.querySelector('[data-action="decrease"]').addEventListener('click', (e) => {
       e.preventDefault();
       if (lineId) {
         changeQuantity(lineId, -step);
       } else {
         cardQuantities.set(productId, Math.max(minimum, (cardQuantities.get(productId) ?? minimum) - step));
-        renderProducts();
+        updateCardUI();
       }
     });
     qtyDiv.querySelector('[data-action="increase"]').addEventListener('click', (e) => {
@@ -413,7 +420,7 @@ const renderProducts = () => {
         changeQuantity(lineId, step);
       } else {
         cardQuantities.set(productId, (cardQuantities.get(productId) ?? minimum) + step);
-        renderProducts();
+        updateCardUI();
       }
     });
   });
