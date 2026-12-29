@@ -556,10 +556,15 @@ const init = () => {
   });
   
   // Input listeners
-  document.querySelector('.order-form input:nth-child(1)')?.addEventListener('input', (e) => name = e.target.value);
-  document.querySelector('.order-form input:nth-child(2)')?.addEventListener('input', (e) => phone = e.target.value);
-  document.querySelector('.order-form input:nth-child(4)')?.addEventListener('input', (e) => address = e.target.value);
-  document.querySelector('.order-form textarea')?.addEventListener('input', (e) => comment = e.target.value);
+  const nameInput = document.querySelector('.order-form label:nth-of-type(1) input');
+  const phoneInput = document.querySelector('.order-form label:nth-of-type(2) input');
+  const addressInput = document.querySelector('.order-form label:nth-of-type(4) input');
+  const commentInput = document.querySelector('.order-form textarea');
+  
+  nameInput?.addEventListener('input', (e) => name = e.target.value);
+  phoneInput?.addEventListener('input', (e) => phone = e.target.value);
+  addressInput?.addEventListener('input', (e) => address = e.target.value);
+  commentInput?.addEventListener('input', (e) => comment = e.target.value);
   
 };
 
