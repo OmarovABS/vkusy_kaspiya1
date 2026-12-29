@@ -224,7 +224,16 @@ const removeLine = (id) => {
 
 const submitOrder = (event) => {
   event.preventDefault();
-  if (!name.trim() || !phone.trim() || !cart.length) return;
+  const form = event.target;
+  const formData = new FormData(form);
+  name = formData.get('name') || name;
+  phone = formData.get('phone') || phone;
+  address = formData.get('address') || address;
+  comment = formData.get('comment') || comment;
+  if (!name.trim() || !phone.trim() || !cart.length) {
+    alert('Пожалуйста, заполните имя и телефон, и добавьте товары в корзину');
+    return;
+  }
   const lines = cart.map((line) => `• ${line.name} — ${quantityText(line.unitType, line.quantity)} · ${money(lineTotal(line))}`).join('\n');
   const text = [
     `Здравствуйте! Хочу оформить заказ в «${STORE_CONFIG.name}».`, '', lines, '',

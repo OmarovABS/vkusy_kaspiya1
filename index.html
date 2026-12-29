@@ -93,14 +93,14 @@
             <div class="cart-lines"></div>
             <div class="cart-total"><span>Итого</span><strong></strong></div>
             <form class="order-form">
-              <label>Имя<input required placeholder="Как к вам обращаться" /></label>
-              <label>Телефон<input required type="tel" placeholder="+7 ..." /></label>
+              <label>Имя<input name="name" required placeholder="Как к вам обращаться" /></label>
+              <label>Телефон<input name="phone" required type="tel" placeholder="+7 ..." /></label>
               <div class="delivery-options">
                 <button type="button" class="selected">Самовывоз</button>
                 <button type="button">Доставка</button>
               </div>
-              <label class="hidden">Адрес<input required placeholder="Улица, дом" /></label>
-              <label>Комментарий<textarea rows="2" placeholder="Желаемое время или пожелания"></textarea></label>
+              <label class="hidden">Адрес<input name="address" required placeholder="Улица, дом" /></label>
+              <label>Комментарий<textarea name="comment" rows="2" placeholder="Желаемое время или пожелания"></textarea></label>
               <button type="submit" class="whatsapp-button">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 11.5a8.2 8.2 0 0 1-12 7.4L4 20l1.2-4.1a8.2 8.2 0 1 1 15-4.4Z"/><path d="M9.1 8.2c.2-.4.6-.5 1-.3l1.1.9c.3.2.3.6.1.9l-.6.8a6.8 6.8 0 0 0 2.9 2.9l.8-.6c.3-.2.7-.2.9.1l.9 1.1c.3.4.1.8-.3 1-1 .5-2.1.3-3.4-.4a9.6 9.6 0 0 1-3.9-3.9c-.7-1.3-.9-2.4-.4-3.5Z"/></svg>
                 Отправить в WhatsApp
