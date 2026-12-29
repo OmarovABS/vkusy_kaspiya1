@@ -314,7 +314,7 @@ const addProduct = (product, quantity = product.minQty) => {
   }
   cardQuantities.set(product.id, quantity);
   saveCart();
-  renderProducts();
+  syncProductCard(product.id);
 };
 
 const changeQuantity = (id, delta) => {
@@ -327,11 +327,15 @@ const changeQuantity = (id, delta) => {
   });
   cart.forEach((line) => cardQuantities.set(line.productId, line.quantity));
   saveCart();
+  cart.forEach((line) => syncProductCard(line.productId));
 };
 
 const removeLine = (id) => {
   const removedLine = cart.find((item) => item.id === id);
-  if (removedLine) cardQuantities.delete(removedLine.productId);
+  if (removedLine) {
+    cardQuantities.delete(removedLine.productId);
+    syncProductCard(removedLine.productId);
+  }
   cart = cart.filter((item) => item.id !== id);
   saveCart();
 };
@@ -619,6 +623,28 @@ const updateCartUI = () => {
   renderCart();
 };
 
+const syncProductCard = (productId) => {
+  const product = products.find((item) => item.id === productId);
+  const card = document.querySelector(`.reference-product[data-id="${productId}"]`);
+  if (!product || !card) return;
+  const line = cart.find((item) => item.productId === productId);
+  const qty = line?.quantity ?? cardQuantities.get(productId) ?? product.minQty;
+  const qtyDiv = card.querySelector('.card-quantity');
+  const addBtn = card.querySelector('.reference-add');
+  if (qtyDiv) {
+    qtyDiv.dataset.lineId = line?.id ?? '';
+    const span = qtyDiv.querySelector('span');
+    if (span) span.textContent = quantityText(product.unitType, qty);
+    const decreaseBtn = qtyDiv.querySelector('[data-action="decrease"]');
+    if (decreaseBtn) decreaseBtn.disabled = qty <= product.minQty;
+  }
+  if (addBtn) {
+    addBtn.classList.toggle('in-cart', Boolean(line));
+    addBtn.disabled = !product.inStock || Boolean(line);
+    addBtn.innerHTML = line ? '✓ В корзине' : product.inStock ? `${icons.plus} В корзину` : 'Нет в наличии';
+  }
+};
+
 const renderCart = () => {
   const cartLines = document.querySelector('.cart-lines');
   const cartTotal = document.querySelector('.cart-total strong');
@@ -638,30 +664,44 @@ const renderCart = () => {
   if (emptyCart) emptyCart.style.display = 'none';
   if (orderForm) orderForm.style.display = 'grid';
   
-  cartLines.innerHTML = cart.map((line) => `
-    <div class="cart-line" data-id="${line.id}">
-      <img class="cart-line-thumb" src="${line.image || ''}" alt="${line.name}" loading="lazy" decoding="async" />
-      <div class="cart-line-info">
-        <div class="cart-line-top">
-          <h3>${line.name}</h3>
-          <button type="button" data-action="remove">${icons.x}</button>
+  // Reuse existing line nodes so images don't reload/flicker
+  const existingLines = new Map();
+  cartLines.querySelectorAll('.cart-line').forEach((el) => existingLines.set(el.dataset.id, el));
+  const fragment = document.createDocumentFragment();
+  
+  cart.forEach((line) => {
+    let el = existingLines.get(line.id);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'cart-line';
+      el.dataset.id = line.id;
+      el.innerHTML = `
+        <img class="cart-line-thumb" src="${line.image || ''}" alt="${line.name}" loading="lazy" decoding="async" />
+        <div class="cart-line-info">
+          <div class="cart-line-top">
+            <h3></h3>
+            <button type="button" data-action="remove">${icons.x}</button>
+          </div>
+          <div class="cart-line-bottom">
+            <span class="cart-line-qty"></span>
+            <strong></strong>
+          </div>
         </div>
-        <div class="cart-line-bottom">
-          <span class="cart-line-qty">${quantityText(line.unitType, line.quantity)}</span>
-          <strong>${money(lineTotal(line))}</strong>
-        </div>
-      </div>
-    </div>
-  `).join('');
+      `;
+      el.querySelector('[data-action="remove"]').addEventListener('click', () => removeLine(line.id));
+    }
+    el.querySelector('h3').textContent = line.name;
+    el.querySelector('.cart-line-qty').textContent = quantityText(line.unitType, line.quantity);
+    el.querySelector('.cart-line-bottom strong').textContent = money(lineTotal(line));
+    const img = el.querySelector('.cart-line-thumb');
+    if (img && img.getAttribute('src') !== line.image) img.src = line.image;
+    fragment.appendChild(el);
+  });
+  
+  cartLines.innerHTML = '';
+  cartLines.appendChild(fragment);
   
   if (cartTotal) cartTotal.textContent = money(getTotal());
-  
-  // Add event listeners
-  cartLines.querySelectorAll('[data-action="remove"]').forEach((btn) => {
-    btn.closest('.cart-line').querySelector('[data-action="remove"]').addEventListener('click', () => {
-      removeLine(btn.closest('.cart-line').dataset.id);
-    });
-  });
 };
 
 const openCatalog = () => {
