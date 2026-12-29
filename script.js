@@ -314,6 +314,7 @@ const addProduct = (product, quantity = product.minQty) => {
   }
   cardQuantities.set(product.id, quantity);
   saveCart();
+  renderProducts();
 };
 
 const changeQuantity = (id, delta) => {
@@ -348,15 +349,42 @@ const submitOrder = (event) => {
     return;
   }
   const lines = cart.map((line) => `• ${line.name} — ${quantityText(line.unitType, line.quantity)} · ${money(lineTotal(line))}`).join('\n');
-  const text = [
-    `Здравствуйте! Хочу оформить заказ в «${STORE_CONFIG.name}».`, '', lines, '',
-    `Итого: ${money(getTotal())}`,
-    `Получение: ${delivery ? `доставка, ${address.trim() || 'адрес уточнить'}` : `самовывоз, ${STORE_CONFIG.address}`}`,
-    `Имя: ${name.trim()}`,
-    `Телефон: ${phone.trim()}`,
-    comment.trim() ? `Комментарий: ${comment.trim()}` : '',
-    '', 'Точный вес и сумму подтвердим при сборке.',
-  ].filter(Boolean).join('\n');
+  
+  let text;
+  if (delivery) {
+    text = [
+      `📦 Новый заказ на доставку`,
+      ``,
+      `👤 Клиент: ${name.trim()}`,
+      `📱 Телефон: ${phone.trim()}`,
+      `📍 Адрес доставки: ${address.trim() || 'адрес уточнить'}`,
+      ``,
+      `🛒 Заказ:`,
+      lines,
+      ``,
+      `💰 Итого: ${money(getTotal())}`,
+      comment.trim() ? `💬 Комментарий: ${comment.trim()}` : '',
+      ``,
+      `⚠️ Точный вес и итоговую сумму подтвердим при сборке заказа.`,
+    ].filter(Boolean).join('\n');
+  } else {
+    text = [
+      `📦 Новый заказ на самовывоз`,
+      ``,
+      `👤 Клиент: ${name.trim()}`,
+      `📱 Телефон: ${phone.trim()}`,
+      `🏪 Адрес самовывоза: ${STORE_CONFIG.address}`,
+      ``,
+      `🛒 Заказ:`,
+      lines,
+      ``,
+      `💰 Итого: ${money(getTotal())}`,
+      comment.trim() ? `💬 Комментарий: ${comment.trim()}` : '',
+      ``,
+      `⚠️ Точный вес и итоговую сумму подтвердим при сборке заказа.`,
+    ].filter(Boolean).join('\n');
+  }
+  
   window.open(`https://wa.me/${STORE_CONFIG.whatsappPhone}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
 };
 
