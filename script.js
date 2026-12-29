@@ -30,7 +30,7 @@ const products = [
     id: 'caviar-jar',
     category: 'sets',
     name: 'Икра в баночке',
-    image: 'images/ikra_v_banochke.png',
+    image: 'images/ikra_v_banochke.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'piece',
@@ -86,7 +86,7 @@ const products = [
     id: 'hot-smoked-mackerel',
     category: 'smoked',
     name: 'Скумбрия горячего копчения',
-    image: 'images/skumbriya_goryachego_kopcheniya.png',
+    image: 'images/skumbriya_goryachego_kopcheniya.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'piece',
@@ -128,7 +128,7 @@ const products = [
     id: 'salted-slices',
     category: 'fresh',
     name: 'Нарезка слабосолёная',
-    image: 'images/narezka_slabosolenaya.png',
+    image: 'images/narezka_slabosolenaya.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'weight',
@@ -142,7 +142,7 @@ const products = [
     id: 'fresh-fish',
     category: 'fresh',
     name: 'Свежая рыба',
-    image: 'images/fresh_fish_142.jpg',
+    image: 'images/fresh_fish_142.webp',
     badge: 'Пример',
     inStock: false,
     unitType: 'weight',
@@ -156,7 +156,7 @@ const products = [
     id: 'shrimp-pack',
     category: 'fresh',
     name: 'Креветки в упаковке',
-    image: 'images/krevetki_v_upakovke.png',
+    image: 'images/krevetki_v_upakovke.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'piece',
@@ -170,7 +170,7 @@ const products = [
     id: 'fresh-calamari',
     category: 'fresh',
     name: 'Свежие кальмары',
-    image: 'images/svezhiye_kalmari.png',
+    image: 'images/svezhiye_kalmari.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'weight',
@@ -184,7 +184,7 @@ const products = [
     id: 'dried-fish',
     category: 'dried',
     name: 'Вяленая рыба',
-    image: 'images/vyalenaya_ryba.png',
+    image: 'images/vyalenaya_ryba.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'weight',
@@ -198,7 +198,7 @@ const products = [
     id: 'dried-slices',
     category: 'dried',
     name: 'Вяленая нарезка',
-    image: 'images/vyalenaya_narezka.png',
+    image: 'images/vyalenaya_narezka.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'weight',
@@ -212,7 +212,7 @@ const products = [
     id: 'dried-mackerel',
     category: 'dried',
     name: 'Вяленая скумбрия',
-    image: 'images/vyalenaya_skumbriya.png',
+    image: 'images/vyalenaya_skumbriya.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'piece',
@@ -226,7 +226,7 @@ const products = [
     id: 'dried-fish-mix',
     category: 'dried',
     name: 'Ассорти вяленой рыбы',
-    image: 'images/assorti_vyalenoy_ryby.png',
+    image: 'images/assorti_vyalenoy_ryby.webp',
     badge: 'Пример',
     inStock: true,
     unitType: 'set',
@@ -246,12 +246,12 @@ const categories = [
   { id: 'fresh', label: 'Свежая рыба', icon: 'waves' },
 ];
 const heroSlides = [
-  { image: 'images/plashka1.png', alt: 'Вяленая рыба', label: 'Вяленая рыба' },
-  { image: 'images/plashka2.png', alt: 'Ассортимент даров Каспия', label: 'Дары Каспия' },
+  { image: 'images/plashka1.webp', alt: 'Вяленая рыба', label: 'Вяленая рыба' },
+  { image: 'images/plashka2.webp', alt: 'Ассортимент даров Каспия', label: 'Дары Каспия' },
   { image: 'images/plashka3.png', alt: 'Чёрная икра', label: 'Чёрная икра' },
   { image: 'images/plashka4.png', alt: 'Рыбные деликатесы', label: 'Рыбные деликатесы' },
   { image: 'images/plashka5.png', alt: 'Копчёный балык', label: 'Копчёный балык' },
-  { image: 'images/kaspijsky-rassvet.png', alt: 'Каспийский рассвет', label: 'Каспийский рассвет' },
+  { image: 'images/kaspijsky-rassvet.webp', alt: 'Каспийский рассвет', label: 'Каспийский рассвет' },
   { id: 'map', label: 'Мы на карте', address: 'г. Кизляр, ул. Победы, 56/2' },
 ];
 let heroSlideIndex = 0;
@@ -437,7 +437,7 @@ const renderHeroCarousel = () => {
           <span class="hero-map-copy"><small>ВКУСЫ КАСПИЯ · КИЗЛЯР</small><strong>Мы на карте</strong><span>${slide.address}</span><b>Открыть в Яндекс Картах <span aria-hidden="true">↗</span></b></span>
         </a>
       ` : `
-        <img src="${slide.image}" alt="${slide.alt}" decoding="async" ${index > 0 ? 'loading="lazy"' : 'fetchpriority="high"'} />
+        <img data-src="${slide.image}" alt="${slide.alt}" decoding="async" ${index === 0 ? 'fetchpriority="high"' : ''} />
         <div class="hero-slide-shade"></div>
         <span class="hero-slide-caption">${slide.label}</span>
       `}
@@ -445,8 +445,23 @@ const renderHeroCarousel = () => {
   `).join('');
   dots.innerHTML = heroSlides.map((slide, index) => `<button type="button" role="tab" aria-label="Слайд ${index + 1}: ${slide.label}" aria-selected="${index === heroSlideIndex}" class="${index === heroSlideIndex ? 'active' : ''}" data-hero-slide="${index}"></button>`).join('');
 
+  const loadSlide = (i) => {
+    const img = track.children[i]?.querySelector('img[data-src]');
+    if (img) {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    }
+  };
+  const loadAround = (i) => {
+    loadSlide(i);
+    loadSlide(i + 1);
+    loadSlide(i - 1);
+  };
+  loadAround(0);
+
   const updateSlide = (index) => {
     heroSlideIndex = (index + heroSlides.length) % heroSlides.length;
+    loadAround(heroSlideIndex);
     track.style.transform = `translateX(-${heroSlideIndex * 100}%)`;
     dots.querySelectorAll('button').forEach((dot, dotIndex) => {
       const active = dotIndex === heroSlideIndex;
@@ -536,7 +551,7 @@ const renderProducts = () => {
     html += `
       <article class="reference-product" data-id="${product.id}">
         <div class="reference-photo">
-          <img src="${product.image}" alt="${product.name}" loading="lazy" decoding="async">
+          <img data-src="${product.image}" alt="${product.name}" decoding="async">
           ${badge ? `<span class="product-badge ${badge === 'Свежая' ? 'fresh' : ''}">${badgeIcon} ${badge}</span>` : ''}
         </div>
         <div class="reference-product-body">
@@ -558,6 +573,27 @@ const renderProducts = () => {
   });
   
   container.innerHTML = html;
+  
+  // Lazy-load product images slightly before they enter the viewport
+  const lazyImages = container.querySelectorAll('.reference-photo img[data-src]');
+  if ('IntersectionObserver' in window) {
+    const imageObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const img = entry.target;
+          img.src = img.dataset.src;
+          img.removeAttribute('data-src');
+          imageObserver.unobserve(img);
+        }
+      });
+    }, { rootMargin: '300px' });
+    lazyImages.forEach((img) => imageObserver.observe(img));
+  } else {
+    lazyImages.forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+  }
   
   // Add event listeners
   container.querySelectorAll('.reference-add').forEach((btn) => {
